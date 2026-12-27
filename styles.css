@@ -688,9 +688,9 @@ body.is-cover-active .audio-toggle {
 .copy-zone--closing {
   left: 5.5%;
   right: 29%;
-  top: 7.5%;
-  bottom: 39%;
-  gap: 1.3cqh;
+  top: 6%;
+  bottom: 37%;
+  gap: 1.05cqh;
 }
 
 /* Desktop 9:16 exact frame adjustments */
@@ -723,8 +723,8 @@ body.is-cover-active .audio-toggle {
   .copy-zone--closing {
     left: 6%;
     right: 32%;
-    top: 7.5%;
-    bottom: 39%;
+    top: 6%;
+    bottom: 37%;
   }
 }
 
@@ -796,6 +796,19 @@ body.is-cover-active .audio-toggle {
   text-wrap: balance;
 }
 
+.detail-wardrobe {
+  margin-top: 0.75cqh;
+  padding-top: 0.85cqh;
+  border-top: 1px solid rgba(153, 104, 22, 0.34);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(14.5px, 3.85cqi, 18.5px);
+  line-height: 1.3;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
 .stage--sangeet .detail-date {
   font-size: clamp(10px, 2.55cqi, 13px);
   letter-spacing: 0.12em;
@@ -812,8 +825,8 @@ body.is-cover-active .audio-toggle {
 .closing-message {
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: clamp(14.5px, 3.85cqi, 18.5px);
-  line-height: 1.44;
+  font-size: clamp(14px, 3.7cqi, 18px);
+  line-height: 1.4;
   color: var(--ink);
   text-wrap: pretty;
   max-width: 23ch;
@@ -824,8 +837,8 @@ body.is-cover-active .audio-toggle {
   display: inline-block;
   font-family: var(--font-event-script);
   font-weight: 700;
-  font-size: clamp(56px, 17.5cqi, 86px);
-  line-height: 0.94;
+  font-size: clamp(54px, 16.8cqi, 84px);
+  line-height: 0.92;
   white-space: nowrap;
   color: var(--hero-color);
   padding: 2px 14px 4px;
@@ -835,24 +848,36 @@ body.is-cover-active .audio-toggle {
 .closing-signoff {
   font-family: var(--font-label);
   font-weight: 600;
-  font-size: clamp(10.5px, 2.7cqi, 13.5px);
-  line-height: 1.38;
+  font-size: clamp(10.5px, 2.65cqi, 13.5px);
+  line-height: 1.35;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--accent);
   text-wrap: balance;
 }
 
+.closing-note {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(13.5px, 3.55cqi, 17px);
+  line-height: 1.32;
+  color: var(--ink);
+  text-wrap: balance;
+  max-width: 25ch;
+  text-shadow: 0 1px 10px rgba(215, 200, 184, 0.32);
+}
+
 /* Live Heirloom Countdown Plaque — Printed directly on the dusk plaster */
 .countdown-box {
-  margin-top: 0.9cqh;
-  padding: 1.25cqh 8px 1.35cqh;
+  margin-top: 0.45cqh;
+  padding: 1.05cqh 8px 1.1cqh;
   border-top: 1px solid rgba(90, 14, 27, 0.36);
   border-bottom: 1px solid rgba(90, 14, 27, 0.36);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.75cqh;
+  gap: 0.65cqh;
   width: 100%;
   max-width: min(256px, 94%);
 }
@@ -861,7 +886,7 @@ body.is-cover-active .audio-toggle {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 600;
-  font-size: clamp(14px, 3.6cqi, 17.5px);
+  font-size: clamp(13.5px, 3.5cqi, 17px);
   letter-spacing: 0.02em;
   color: var(--accent);
 }
@@ -884,7 +909,7 @@ body.is-cover-active .audio-toggle {
   font-family: var(--font-serif);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  font-size: clamp(20px, 5.6cqi, 28px);
+  font-size: clamp(20px, 5.5cqi, 27px);
   line-height: 1;
   color: var(--hero-color);
 }
@@ -906,41 +931,59 @@ body.is-cover-active .audio-toggle {
   transform: translateY(-4px);
 }
 
+/* Ornate Hand-Painted Crimson & Gold Get Directions Plaque */
 .directions-btn {
-  margin-top: 0.7cqh;
+  position: relative;
+  margin-top: 0.55cqh;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  min-height: 38px;
-  padding: 0 18px;
-  border-radius: 999px;
-  background: rgba(90, 14, 27, 0.88);
-  border: 1px solid rgba(235, 198, 122, 0.52);
-  color: #faf4e8;
+  width: clamp(202px, 54cqi, 246px);
+  aspect-ratio: 4 / 1;
+  padding: 0 11% 0 21%;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 220ms var(--ease-out-expo), filter 220ms ease;
+}
+
+.directions-btn__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 8px 16px rgba(28, 10, 10, 0.34));
+  transition: filter 220ms ease;
+}
+
+.directions-btn__label {
+  position: relative;
+  z-index: 1;
   font-family: var(--font-label);
   font-weight: 600;
-  font-size: clamp(10px, 2.55cqi, 12px);
-  letter-spacing: 0.16em;
+  font-size: clamp(10.5px, 2.75cqi, 13px);
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  text-decoration: none;
-  box-shadow: 0 8px 20px rgba(34, 14, 14, 0.24);
-  transition: transform 220ms var(--ease-out-expo), background-color 220ms ease, box-shadow 220ms ease;
+  color: #f8ecd0;
+  text-shadow: 0 1px 4px rgba(32, 8, 10, 0.72);
+  white-space: nowrap;
+  transform: translateY(0.5px);
 }
 
 .directions-btn:hover {
-  background: rgba(110, 18, 34, 0.96);
-  transform: translateY(-1.5px);
-  box-shadow: 0 11px 24px rgba(34, 14, 14, 0.32);
+  transform: translateY(-1.5px) scale(1.02);
+}
+
+.directions-btn:hover .directions-btn__bg {
+  filter: drop-shadow(0 11px 22px rgba(28, 10, 10, 0.44)) brightness(1.04);
 }
 
 .directions-btn:active {
-  transform: scale(0.96);
-}
-
-.directions-btn__icon {
-  flex-shrink: 0;
-  color: #f3d08b;
+  transform: scale(0.97);
 }
 
 /* ==========================================================================
@@ -958,12 +1001,14 @@ html.js-ready .stage--couple:not(.is-active) .anim-amp,
 html.js-ready .stage--couple:not(.is-active) .anim-plaque,
 html.js-ready .stage:not(.is-active) .anim-line-1,
 html.js-ready .stage:not(.is-active) .anim-line-2,
+html.js-ready .stage:not(.is-active) .anim-line-3,
 html.js-ready .stage:not(.is-active) .anim-beat-1,
 html.js-ready .stage:not(.is-active) .anim-beat-2,
 html.js-ready .stage:not(.is-active) .anim-rise-1,
 html.js-ready .stage:not(.is-active) .anim-rise-2,
 html.js-ready .stage:not(.is-active) .anim-rise-3,
-html.js-ready .stage:not(.is-active) .anim-rise-4 {
+html.js-ready .stage:not(.is-active) .anim-rise-4,
+html.js-ready .stage:not(.is-active) .anim-rise-5 {
   opacity: 0;
   transform: translateY(12px);
 }
@@ -1082,6 +1127,9 @@ html.js-ready .stage.is-active .anim-line-1 {
 html.js-ready .stage.is-active .anim-line-2 {
   animation: gentleRise 850ms var(--ease-out-expo) 2750ms both;
 }
+html.js-ready .stage.is-active .anim-line-3 {
+  animation: gentleRise 850ms var(--ease-out-expo) 3150ms both;
+}
 
 /* --- PAGE 7: CLOSING (Warm blessing -> Thank you signature -> Live countdown) --- */
 html.js-ready .stage--closing:not(.is-active) .anim-thanks {
@@ -1098,13 +1146,16 @@ html.js-ready .stage--closing.is-active .anim-thanks {
   animation: calligraphyPen 1700ms var(--ease-calligraphy) 1600ms both;
 }
 html.js-ready .stage--closing.is-active .anim-rise-2 {
-  animation: gentleRise 850ms var(--ease-out-expo) 2850ms both;
+  animation: gentleRise 850ms var(--ease-out-expo) 2750ms both;
 }
 html.js-ready .stage--closing.is-active .anim-rise-3 {
-  animation: gentleRise 900ms var(--ease-out-expo) 3250ms both;
+  animation: gentleRise 850ms var(--ease-out-expo) 3100ms both;
 }
 html.js-ready .stage--closing.is-active .anim-rise-4 {
-  animation: gentleRise 850ms var(--ease-out-expo) 3650ms both;
+  animation: gentleRise 900ms var(--ease-out-expo) 3450ms both;
+}
+html.js-ready .stage--closing.is-active .anim-rise-5 {
+  animation: gentleRise 850ms var(--ease-out-expo) 3800ms both;
 }
 
 /* Keyframes */
@@ -1478,12 +1529,14 @@ body[data-active-page="4"] .audio-toggle {
   html.js-ready .stage .anim-b-4,
   html.js-ready .stage .anim-line-1,
   html.js-ready .stage .anim-line-2,
+  html.js-ready .stage .anim-line-3,
   html.js-ready .stage .anim-beat-1,
   html.js-ready .stage .anim-beat-2,
   html.js-ready .stage .anim-rise-1,
   html.js-ready .stage .anim-rise-2,
   html.js-ready .stage .anim-rise-3,
   html.js-ready .stage .anim-rise-4,
+  html.js-ready .stage .anim-rise-5,
   html.js-ready .stage .anim-filigree,
   html.js-ready .stage .anim-filigree-close,
   html.js-ready .stage .ceremony-script,
